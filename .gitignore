@@ -1,0 +1,16 @@
+# Local test material and copyrighted sample scores
+work/
+*.pdf
+
+# Generated reports / status files
+plugin-diagnostics.txt
+fileio-test.txt
+diagnostics-*.txt
+diagnostics-*.json
+*-status.json
+latest_job.txt
+
+# macOS / Python cruft
+.DS_Store
+__pycache__/
+*.pyc
