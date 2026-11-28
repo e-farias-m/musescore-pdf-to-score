@@ -38,10 +38,13 @@ whether to merge them into one score or open the first part.
 
 ## Install / update (easy way)
 
-Download `Install PDF to Score.command` from the GitHub release (or from
-`src/plugins/PDFtoScore/Install.command` in this repo), place it in your
-Downloads folder, and **double-click it**. If macOS blocks it, right-click the
-file and choose Open.
+Download `pdf-to-score.dmg` from the GitHub release, open it, and
+**double-click "Install PDF to Score.app"**. If macOS blocks it, right-click the
+app and choose Open.
+
+Alternatively, download `Install PDF to Score.command` from the release (or
+from `src/plugins/PDFtoScore/Install.command` in this repo), place it in your
+Downloads folder, and double-click it.
 
 The installer will:
 
@@ -63,6 +66,8 @@ bash "src/plugins/PDFtoScore/install.sh"
 
 Then enable the entries in Plugins → Manage Plugins and run the two Setup menu
 items.
+
+To rebuild the DMG yourself: `bash src/plugins/PDFtoScore/build_dmg.sh`.
 
 
 MuseScore 4.7 only exposes QML files placed directly in
