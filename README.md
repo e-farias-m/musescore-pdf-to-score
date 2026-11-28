@@ -54,7 +54,8 @@ The installer will:
 3. enable the menu entries automatically (no Plugin Manager step);
 4. ask, once each, whether to install Audiveris and HOMR, then download and
    verify them;
-5. tell you when it's done — just open MuseScore.
+5. tell you when it's done — just open MuseScore. The entries appear even when
+   no score is open.
 
 A log is written to `~/Documents/MuseScore4/Plugins/PDFtoScore/install-log.txt`.
 

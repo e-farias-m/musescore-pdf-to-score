@@ -12,6 +12,7 @@ MuseScore {
     version:      "0.4"
     categoryCode: "color"
     pluginType:   "dialog"
+    requiresScore: false
 
     width:  300
     height: 90

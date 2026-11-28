@@ -64,5 +64,19 @@ if ask "Install HOMR 0.7.1 (uv, Python 3.12 and ONNX models; potentially several
   log "HOMR: $RESULT"
 fi
 
-say "Setup complete. Open MuseScore - the PDF to Score menu is ready. If a dialog asks to enable plugins, accept it. Log: $LOG"
+# Final safety check: make sure MuseScore did not remove any QML file.
+COUNT=$(/usr/bin/find "$ROOT" -maxdepth 1 -name 'pdfscore*.qml' -type f | /usr/bin/wc -l | /usr/bin/tr -d ' ')
+if [ "${COUNT:-0}" -lt 6 ]; then
+  log "Plugin files missing at the end; restoring them"
+  bash "$HERE/install.sh" >> "$LOG" 2>&1 || true
+  /usr/bin/python3 "$DEST/bin/enable_plugins.py" >> "$LOG" 2>&1 || true
+  COUNT=$(/usr/bin/find "$ROOT" -maxdepth 1 -name 'pdfscore*.qml' -type f | /usr/bin/wc -l | /usr/bin/tr -d ' ')
+fi
+
+if [ "${COUNT:-0}" -lt 6 ]; then
+  say "Setup did not finish correctly: only $COUNT of 6 plugin files are present. See $LOG"
+  exit 1
+fi
+
+say "Setup complete. Open MuseScore - the PDF to Score menu is ready, even with no score open. Log: $LOG"
 log "Install finished: $(date)"

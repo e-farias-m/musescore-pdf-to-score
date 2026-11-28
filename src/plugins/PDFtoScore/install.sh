@@ -35,5 +35,5 @@ echo "Installed PDF to Score to $ROOT"
 echo "QML: pdfscore, pdfscore_compare, pdfscore_review, pdfscore_setup, pdfscore_setup_homr, pdfscore_diagnostics"
 echo "Helper: $SUB/bin/pdfscore_helper.py"
 echo
-echo "In MuseScore: Plugins → Manage Plugins… → enable the PDF to Score entries."
-echo "Then run Plugins → PDF to Score Diagnostics."
+echo "Run Install.command for guided setup (it also enables the plugins)."
+echo "Manual users: enable the entries in Plugins → Manage Plugins…"
