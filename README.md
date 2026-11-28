@@ -3,6 +3,8 @@
 A free, offline, Plugins-menu workflow that turns a sheet-music PDF into an
 editable MuseScore score. No website, no account, no upload, no payment.
 
+Repository: https://github.com/e-farias-m/musescore-pdf-to-score
+
 ## Status
 
 Verified on **macOS arm64 / MuseScore Studio 4.7.7**: conversion runs locally
@@ -36,9 +38,15 @@ whether to merge them into one score or open the first part.
 
 ## Install / update
 
+Clone or download this repository, then run:
+
 ```bash
 bash "src/plugins/PDFtoScore/install.sh"
 ```
+
+Or grab the `pdf-to-score-v0.1.0.zip` asset from the GitHub release, unzip it,
+and run its `install.sh`.
+
 
 MuseScore 4.7 only exposes QML files placed directly in
 `~/Documents/MuseScore4/Plugins/`, so the script installs the `pdfscore*.qml`
