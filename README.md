@@ -36,16 +36,33 @@ produced weak results on the others; HOMR produced a usable draft on all three
 If the engine splits a score into several "movements", a native dialog asks
 whether to merge them into one score or open the first part.
 
-## Install / update
+## Install / update (easy way)
 
-Clone or download this repository, then run:
+Download `Install PDF to Score.command` from the GitHub release (or from
+`src/plugins/PDFtoScore/Install.command` in this repo), place it in your
+Downloads folder, and **double-click it**. If macOS blocks it, right-click the
+file and choose Open.
+
+The installer will:
+
+1. check that MuseScore Studio 4.7+ is installed and ask you to quit it if it's
+   running;
+2. copy the plugin into your MuseScore Plugins folder;
+3. enable the menu entries automatically (no Plugin Manager step);
+4. ask, once each, whether to install Audiveris and HOMR, then download and
+   verify them;
+5. tell you when it's done — just open MuseScore.
+
+A log is written to `~/Documents/MuseScore4/Plugins/PDFtoScore/install-log.txt`.
+
+### Manual install
 
 ```bash
 bash "src/plugins/PDFtoScore/install.sh"
 ```
 
-Or grab the `pdf-to-score-v0.1.0.zip` asset from the GitHub release, unzip it,
-and run its `install.sh`.
+Then enable the entries in Plugins → Manage Plugins and run the two Setup menu
+items.
 
 
 MuseScore 4.7 only exposes QML files placed directly in

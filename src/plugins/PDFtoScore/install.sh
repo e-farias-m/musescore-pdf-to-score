@@ -16,7 +16,8 @@ rm -f "$SUB"/*.qml \
 
 cp "$HERE/bin/pdfscore_helper.py" "$SUB/bin/pdfscore_helper.py"
 cp "$HERE/bin/preprocess.py" "$SUB/bin/preprocess.py"
-chmod +x "$SUB/bin/pdfscore_helper.py" "$SUB/bin/preprocess.py"
+cp "$HERE/bin/enable_plugins.py" "$SUB/bin/enable_plugins.py"
+chmod +x "$SUB/bin/pdfscore_helper.py" "$SUB/bin/preprocess.py" "$SUB/bin/enable_plugins.py"
 for script in run_diag.sh run_setup.sh run_setup_homr.sh run_convert_quick.sh run_convert_review.sh run_compare.sh run_merge.sh; do
   cp "$HERE/$script" "$SUB/$script"
   chmod +x "$SUB/$script"
