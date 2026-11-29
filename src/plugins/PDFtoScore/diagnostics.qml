@@ -1,7 +1,6 @@
 import QtQuick 2.9
 import QtQuick.Controls 2.2
 import QtQuick.Layouts 1.3
-import Muse.Ui
 import MuseScore 3.0
 
 MuseScore {
@@ -14,6 +13,8 @@ MuseScore {
     pluginType:   "dialog"
     requiresScore: false
 
+    implicitWidth: 300
+    implicitHeight: 90
     width:  300
     height: 90
 
@@ -28,13 +29,22 @@ MuseScore {
 
     QProcess { id: diagProc }
 
-    onRun: {
+    function main() {
+        console.log("PDFSCORE DIAG main() called, launcher=" + launcher);
         diagProc.start(launcher);
     }
 
+    Component.onCompleted: { console.log("PDFSCORE DIAG completed"); main(); }
+
+    onRun: main()
+
+    Rectangle {
+        anchors.fill: parent
+        color: (Qt.styleHints && Qt.styleHints.colorScheme === Qt.DarkColorScheme) ? "#202124" : "#ffffff"
+    }
     Text {
         anchors.centerIn: parent
-        color: ui.theme.fontPrimaryColor
+        color: (Qt.styleHints && Qt.styleHints.colorScheme === Qt.DarkColorScheme) ? "#f5f5f5" : "#111111"
         text: "Writing diagnostics report…"
     }
 }

@@ -1,7 +1,6 @@
 import QtQuick 2.9
 import QtQuick.Controls 2.2
 import QtQuick.Layouts 1.3
-import Muse.Ui
 import MuseScore 3.0
 
 MuseScore {
@@ -14,6 +13,8 @@ MuseScore {
     pluginType:   "dialog"
     requiresScore: false
 
+    implicitWidth: 520
+    implicitHeight: 180
     width:  520
     height: 180
 
@@ -128,18 +129,25 @@ MuseScore {
         }
     }
 
-    onRun: {
+    function main() {
         statusLabel.text = "Choose a PDF in the dialog that appears…";
         workProc.start(pluginRoot.launcher);
         poll.start();
     }
 
+    Component.onCompleted: main()
+    onRun: main()
+
+    Rectangle {
+        anchors.fill: parent
+        color: (Qt.styleHints && Qt.styleHints.colorScheme === Qt.DarkColorScheme) ? "#202124" : "#ffffff"
+    }
     Text {
         id: statusLabel
         anchors.fill: parent
         anchors.margins: 16
         wrapMode: Text.WordWrap
-        color: ui.theme.fontPrimaryColor
+        color: (Qt.styleHints && Qt.styleHints.colorScheme === Qt.DarkColorScheme) ? "#f5f5f5" : "#111111"
         text: ""
     }
 }

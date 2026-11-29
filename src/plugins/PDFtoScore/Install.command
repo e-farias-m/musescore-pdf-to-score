@@ -4,7 +4,7 @@ set -uo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$HOME/Documents/MuseScore4/Plugins"
-DEST="$ROOT/PDFtoScore"
+DEST="$HOME/Documents/MuseScore4/Plugins/PDFtoScore"
 DATA="$HOME/Library/Application Support/PDFtoScore"
 LOG="$DEST/install-log.txt"
 
